@@ -1,0 +1,27 @@
+#!/bin/sh
+. "$(dirname "$0")/_/husky.sh"
+
+echo "🚀 Running pre-push checks..."
+echo ""
+
+# Type checking
+echo "📦 Checking TypeScript types..."
+npm run type-check
+
+if [ $? -ne 0 ]; then
+  echo "❌ Type check failed. Fix TypeScript errors and try again."
+  exit 1
+fi
+
+# Build verification
+echo ""
+echo "🔨 Building project..."
+npm run build
+
+if [ $? -ne 0 ]; then
+  echo "❌ Build failed. Fix build errors and try again."
+  exit 1
+fi
+
+echo ""
+echo "✅ All pre-push checks passed!"
